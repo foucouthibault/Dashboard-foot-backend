@@ -28,8 +28,8 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^[a-zA-Z0-9_-]+$"
           }
         } ],
         "responses" : {
@@ -137,8 +137,8 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^[a-zA-Z0-9_-]+$"
           }
         } ],
         "responses" : {
@@ -246,8 +246,8 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^[a-zA-Z0-9_-]+$"
           }
         }, {
           "description" : "Nombre de buteurs renvoyés (50 au plus ; tous si absent)",
@@ -266,8 +266,8 @@
           "name" : "season",
           "required" : false,
           "schema" : {
-            "pattern" : "^\\d{4}$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^\\d{4}$"
           }
         } ],
         "responses" : {
@@ -375,8 +375,8 @@
           "name" : "id",
           "required" : true,
           "schema" : {
-            "pattern" : "^[a-zA-Z0-9_-]+$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^[a-zA-Z0-9_-]+$"
           }
         }, {
           "description" : "Année de début de la saison ; saison en cours si absent",
@@ -385,8 +385,8 @@
           "name" : "season",
           "required" : false,
           "schema" : {
-            "pattern" : "^\\d{4}$",
-            "type" : "string"
+            "type" : "string",
+            "pattern" : "^\\d{4}$"
           }
         } ],
         "responses" : {
@@ -487,7 +487,6 @@
   "components" : {
     "schemas" : {
       "CompetitionResponse" : {
-        "required" : [ "code", "emblem", "id", "name" ],
         "type" : "object",
         "properties" : {
           "code" : {
@@ -504,10 +503,10 @@
           "name" : {
             "type" : "string"
           }
-        }
+        },
+        "required" : [ "code", "emblem", "id", "name" ]
       },
       "FullTime" : {
-        "required" : [ "away", "home" ],
         "type" : "object",
         "properties" : {
           "away" : {
@@ -520,10 +519,10 @@
             "format" : "int32",
             "nullable" : true
           }
-        }
+        },
+        "required" : [ "away", "home" ]
       },
       "Match" : {
-        "required" : [ "awayTeam", "homeTeam", "id", "matchday", "score", "status", "utcDate" ],
         "type" : "object",
         "properties" : {
           "awayTeam" : {
@@ -549,10 +548,10 @@
           "utcDate" : {
             "type" : "string"
           }
-        }
+        },
+        "required" : [ "awayTeam", "homeTeam", "id", "matchday", "score", "status", "utcDate" ]
       },
       "MatchesResponse" : {
-        "required" : [ "matches" ],
         "type" : "object",
         "properties" : {
           "matches" : {
@@ -561,10 +560,10 @@
               "$ref" : "#/components/schemas/Match"
             }
           }
-        }
+        },
+        "required" : [ "matches" ]
       },
       "Player" : {
-        "required" : [ "id", "name", "nationality" ],
         "type" : "object",
         "properties" : {
           "id" : {
@@ -577,7 +576,8 @@
           "nationality" : {
             "type" : "string"
           }
-        }
+        },
+        "required" : [ "id", "name", "nationality" ]
       },
       "ProblemDetail" : {
         "type" : "object",
@@ -603,16 +603,15 @@
         }
       },
       "Score" : {
-        "required" : [ "fullTime" ],
         "type" : "object",
         "properties" : {
           "fullTime" : {
             "$ref" : "#/components/schemas/FullTime"
           }
-        }
+        },
+        "required" : [ "fullTime" ]
       },
       "Scorer" : {
-        "required" : [ "assists", "goals", "penalties", "player", "team" ],
         "type" : "object",
         "properties" : {
           "assists" : {
@@ -635,10 +634,10 @@
           "team" : {
             "$ref" : "#/components/schemas/Team"
           }
-        }
+        },
+        "required" : [ "assists", "goals", "penalties", "player", "team" ]
       },
       "ScorersResponse" : {
-        "required" : [ "count", "scorers" ],
         "type" : "object",
         "properties" : {
           "count" : {
@@ -652,10 +651,10 @@
               "$ref" : "#/components/schemas/Scorer"
             }
           }
-        }
+        },
+        "required" : [ "count", "scorers" ]
       },
       "StandingGroup" : {
-        "required" : [ "group", "stage", "table", "type" ],
         "type" : "object",
         "properties" : {
           "group" : {
@@ -675,10 +674,10 @@
             "type" : "string",
             "enum" : [ "TOTAL", "HOME", "AWAY" ]
           }
-        }
+        },
+        "required" : [ "group", "stage", "table", "type" ]
       },
       "StandingRow" : {
-        "required" : [ "draw", "goalDifference", "goalsAgainst", "goalsFor", "lost", "playedGames", "points", "position", "team", "won" ],
         "type" : "object",
         "properties" : {
           "draw" : {
@@ -720,10 +719,10 @@
             "type" : "integer",
             "format" : "int32"
           }
-        }
+        },
+        "required" : [ "draw", "goalDifference", "goalsAgainst", "goalsFor", "lost", "playedGames", "points", "position", "team", "won" ]
       },
       "StandingsResponse" : {
-        "required" : [ "standings" ],
         "type" : "object",
         "properties" : {
           "standings" : {
@@ -732,10 +731,10 @@
               "$ref" : "#/components/schemas/StandingGroup"
             }
           }
-        }
+        },
+        "required" : [ "standings" ]
       },
       "Team" : {
-        "required" : [ "crest", "id", "name" ],
         "type" : "object",
         "properties" : {
           "crest" : {
@@ -748,7 +747,8 @@
           "name" : {
             "type" : "string"
           }
-        }
+        },
+        "required" : [ "crest", "id", "name" ]
       }
     }
   }
