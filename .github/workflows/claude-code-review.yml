@@ -40,7 +40,7 @@ jobs:
         id: claude-review
         # Le plugin s'arrête dès que Claude a déjà commenté la PR : il ne sert qu'à la première revue.
         if: github.event.action != 'synchronize'
-        uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412 # v1.0.292
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
@@ -54,7 +54,7 @@ jobs:
       # commentées par Claude). On relit donc les seuls nouveaux commits, avec ses critères.
       - name: Review new commits
         if: github.event.action == 'synchronize'
-        uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412 # v1.0.292
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
