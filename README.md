@@ -107,6 +107,32 @@ docker run -p 8080:8080 -e FOOTBALL_DATA_API_TOKEN=votre_cle dashboard-foot-back
 - **Mémoire :** la JVM limite son tas à 75 % de la mémoire du conteneur (`-XX:MaxRAMPercentage=75`).
 - **Configuration :** toute propriété du tableau ci-dessous se passe par variable d'environnement, par exemple `-e APP_CORS_ALLOWED_ORIGINS=https://...`.
 
+### Application complète avec Docker Compose
+
+Le [`docker-compose.yml`](./docker-compose.yml) lance ce backend et le frontend en une commande, avec Docker seulement. Les deux dépôts doivent être clonés côte à côte :
+
+```bash
+git clone https://github.com/foucouthibault/Dashboard-foot.git
+git clone https://github.com/foucouthibault/Dashboard-foot-backend.git
+cd Dashboard-foot-backend
+cp .env.example .env   # puis y renseigner FOOTBALL_DATA_API_TOKEN
+docker compose up --build
+```
+
+L'application est disponible sur **http://localhost:3000**. `Ctrl+C` l'arrête, `docker compose down` supprime les conteneurs. `--build` reconstruit les images après une modification du code.
+
+- **Frontend en version de production :** nginx sert le résultat de `vite build` et relaie `/api` vers le backend. Tout passe par la même origine, donc sans configuration CORS.
+- **Backend interne :** il n'a pas de port publié et n'est joignable que par le frontend. Le frontend démarre une fois le backend en bonne santé.
+- **Variables**, lues dans `.env` (jamais committé) :
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `FOOTBALL_DATA_API_TOKEN` | aucun, obligatoire | Clé d'API football-data.org. Absente, `docker compose` s'arrête avec un message |
+| `APP_PORT` | `3000` | Port de l'application, ouvert sur cette machine seulement |
+| `FRONTEND_DIR` | `../Dashboard-foot` | Dossier du dépôt frontend |
+
+Le fichier vit dans ce dépôt parce que la clé d'API ne concerne que le backend ; le frontend ne fournit que son `Dockerfile`.
+
 ## Configuration
 
 Toutes les valeurs sont dans `src/main/resources/application.properties` et peuvent être surchargées par variable d'environnement ou argument `--propriete=valeur`.
@@ -227,7 +253,7 @@ Les tests ne demandent ni clé d'API ni accès réseau (l'API est simulée) :
 - **Sentry** (`SentryReportingTest`, `SentryFallbackReportingTest`, `SentryDisabledTest`, `SentryEventFilterTest`) : le transport est remplacé par un enregistreur, aucun événement ne quitte la machine. Sans DSN, rien n'est envoyé ; avec un DSN, les erreurs attendues sont écartées, les autres partent avec environnement et version, sans en-têtes, cookies, adresse IP ni clé. Une panne masquée par la copie de secours part quand même, pas le `429` interne remplacé par la copie.
 - **Limiteur de débit** : quota dans la fenêtre, libération des places, calcul de `Retry-After`. Le temps est simulé avec une `Clock` injectée.
 
-La CI GitHub Actions compile le projet et lance les tests à chaque push et chaque pull request. Elle construit aussi l'image Docker sans la publier, puis vérifie que le conteneur démarre et répond `UP` sur `/actuator/health`. Dependabot maintient les dépendances à jour : une PR groupée par mois pour Maven et une pour GitHub Actions, les mises à jour de sécurité restant immédiates.
+La CI GitHub Actions compile le projet et lance les tests à chaque push et chaque pull request. Elle construit aussi l'image Docker sans la publier, puis vérifie que le conteneur démarre et répond `UP` sur `/actuator/health`, et valide la syntaxe de `docker-compose.yml`. Dependabot maintient les dépendances à jour : une PR groupée par mois pour Maven et une pour GitHub Actions, les mises à jour de sécurité restant immédiates.
 
 ## Structure du projet
 
@@ -253,6 +279,7 @@ src/main/java/fr/foucouthibault/dashboardfoot/
     ├── FootballDataRateLimiter.java    # Limite de débit à fenêtre glissante
     └── StaleResponse.java              # Âge de la copie servie, attaché à la requête en cours
 Dockerfile                              # Image en deux étapes (JDK 25 → JRE 25)
+docker-compose.yml                      # Backend et frontend en une commande (local)
 openapi.json                            # Contrat de l'API, régénéré par les tests
 render.yaml                             # Déploiement sur Render (Blueprint)
 ```
