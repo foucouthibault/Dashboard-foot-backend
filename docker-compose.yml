@@ -1,0 +1,24 @@
+# Application complète en une commande : ce backend et le frontend, cloné à côté.
+#   cp .env.example .env     # puis y renseigner FOOTBALL_DATA_API_TOKEN
+#   docker compose up --build
+# → http://localhost:3000. Usage local uniquement : la production est sur Render et Netlify.
+name: dashboard-foot
+
+services:
+  backend:
+    build: .
+    # Pas de port publié : seul le frontend l'appelle, par le réseau interne.
+    environment:
+      FOOTBALL_DATA_API_TOKEN: ${FOOTBALL_DATA_API_TOKEN:?clé absente, copier .env.example vers .env et la renseigner}
+
+  frontend:
+    build: ${FRONTEND_DIR:-../Dashboard-foot}
+    # Accessible depuis cette machine seulement.
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:8080"
+    depends_on:
+      backend:
+        # Attend le HEALTHCHECK du Dockerfile (/actuator/health, sans appel à football-data.org).
+        condition: service_healthy
+        # nginx garde l'adresse du backend : il redémarre quand Compose recrée celui-ci.
+        restart: true

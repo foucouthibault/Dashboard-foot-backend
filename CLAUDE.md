@@ -20,6 +20,13 @@ docker build -t dashboard-foot-backend .                                  # imag
 docker run -p 8080:8080 -e FOOTBALL_DATA_API_TOKEN=... dashboard-foot-backend
 ```
 
+```bash
+docker compose up --build   # backend + frontend (../Dashboard-foot) sur http://localhost:3000
+```
+
+`docker-compose.yml` lit la clé dans `.env` (modèle : `.env.example`) et ne sert qu'en local. Le
+nom de service `backend` est utilisé par le `nginx.conf` du frontend : ne pas le renommer seul.
+
 Le `Dockerfile` ne doit jamais contenir de clé (`ENV`, `ARG`, `COPY .env`) : elle est passée au
 lancement. Un fichier nécessaire à la construction doit sortir du `.dockerignore`.
 
@@ -137,7 +144,8 @@ PR backend est mergée en premier.
 
 - `.github/workflows/maven.yml` : job `build` (`mvn verify` puis analyse SonarQube Cloud,
   projet `foucouthibault_Dashboard-foot-backend`, quality gate bloquant sur la PR) et job
-  `docker` (construit l'image sans la publier, puis vérifie `/actuator/health` du conteneur).
+  `docker` (valide `docker-compose.yml`, construit l'image sans la publier, puis vérifie
+  `/actuator/health` du conteneur).
 - Toute nouvelle action GitHub tierce est épinglée sur un SHA complet avec la version
   en commentaire (règle Sonar S7637), même si certains workflows existants utilisent
   encore des tags.
