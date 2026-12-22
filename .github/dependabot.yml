@@ -1,16 +1,27 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Mises à jour de dépendances : une fois par mois, une PR groupée par écosystème. Chaque merge sur
+# main redéploie Render et relance des téléchargements depuis Maven Central (un 429 a fait échouer
+# la CI le 11 décembre 2026, après trois merges en trois minutes) : moins de PR, moins de merges.
+# Les groupes ne s'appliquent qu'aux mises à jour de version : une mise à jour de sécurité arrive
+# toujours tout de suite, dans sa propre PR.
+# Options : https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
 updates:
-  - package-ecosystem: "maven" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # Dépendances du pom.xml et version de Maven du wrapper (.mvn/wrapper/maven-wrapper.properties)
+  - package-ecosystem: "maven"
+    directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      maven:
+        patterns:
+          - "*"
   # Met à jour les actions épinglées sur un SHA (règle Sonar S7637), commentaire de version compris
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
