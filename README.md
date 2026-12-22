@@ -227,7 +227,7 @@ Les tests ne demandent ni clé d'API ni accès réseau (l'API est simulée) :
 - **Sentry** (`SentryReportingTest`, `SentryFallbackReportingTest`, `SentryDisabledTest`, `SentryEventFilterTest`) : le transport est remplacé par un enregistreur, aucun événement ne quitte la machine. Sans DSN, rien n'est envoyé ; avec un DSN, les erreurs attendues sont écartées, les autres partent avec environnement et version, sans en-têtes, cookies, adresse IP ni clé. Une panne masquée par la copie de secours part quand même, pas le `429` interne remplacé par la copie.
 - **Limiteur de débit** : quota dans la fenêtre, libération des places, calcul de `Retry-After`. Le temps est simulé avec une `Clock` injectée.
 
-La CI GitHub Actions compile le projet et lance les tests à chaque push et chaque pull request. Elle construit aussi l'image Docker sans la publier, puis vérifie que le conteneur démarre et répond `UP` sur `/actuator/health`. Dependabot maintient les dépendances à jour.
+La CI GitHub Actions compile le projet et lance les tests à chaque push et chaque pull request. Elle construit aussi l'image Docker sans la publier, puis vérifie que le conteneur démarre et répond `UP` sur `/actuator/health`. Dependabot maintient les dépendances à jour : une PR groupée par mois pour Maven et une pour GitHub Actions, les mises à jour de sécurité restant immédiates.
 
 ## Structure du projet
 

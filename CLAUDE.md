@@ -141,6 +141,9 @@ PR backend est mergée en premier.
 - Toute nouvelle action GitHub tierce est épinglée sur un SHA complet avec la version
   en commentaire (règle Sonar S7637), même si certains workflows existants utilisent
   encore des tags.
+- Dependabot ouvre une PR groupée par mois et par écosystème (Maven, GitHub Actions) ; une
+  mise à jour de sécurité arrive tout de suite, à part. Espacer les merges de quelques minutes :
+  chacun redéploie Render et retélécharge depuis Maven Central.
 - Résultats Sonar lisibles sans token (projet public) :
   `curl "https://sonarcloud.io/api/issues/search?componentKeys=foucouthibault_Dashboard-foot-backend&resolved=false"`
   (ajouter `&pullRequest=<n>` pour une PR).
